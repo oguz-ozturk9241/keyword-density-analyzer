@@ -1,0 +1,51 @@
+/* Result tables (edit screen box and Tools page) */
+.kda-root { font-size: 13px; }
+.kda-root .kda-summary { margin: 4px 0 8px; }
+.kda-root .kda-high-note { color: #996800; }
+.kda-root .kda-options { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 10px; }
+.kda-root .kda-option { display: inline-block; }
+.kda-root .kda-forms { color: #646970; font-size: 11px; line-height: 1.4; margin-top: 2px; }
+.kda-root .kda-live { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kda-root .kda-live-status { color: #646970; font-size: 12px; }
+.kda-root .kda-show-all { display: block; width: 100%; padding: 6px; text-align: center; }
+.kda-root .kda-show-all[hidden] { display: none; }
+/* Two columns: single + two-word on top, three + four-word below; one column on narrow screens */
+.kda-root .kda-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 782px) {
+    .kda-root .kda-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.kda-root .kda-table-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.kda-root .kda-table-head .kda-filter { margin-left: auto; min-width: 0; width: 140px; }
+.kda-root .kda-rows { color: #646970; }
+.kda-root .kda-scroll { max-height: 380px; overflow: auto; border: 1px solid #dcdcde; background: #fff; }
+.kda-root table { width: 100%; border-collapse: collapse; }
+.kda-root th,
+.kda-root td { padding: 4px 8px; border-bottom: 1px solid #f0f0f1; text-align: left; }
+.kda-root th { position: sticky; top: 0; background: #f6f7f7; cursor: pointer; user-select: none; white-space: nowrap; }
+.kda-root th.kda-sorted::after { content: " ▼"; font-size: 10px; }
+.kda-root th.kda-sorted[data-dir="asc"]::after { content: " ▲"; }
+.kda-root .kda-rowssal { text-align: right; font-variant-numeric: tabular-nums; }
+.kda-root td:first-child { color: #8c8f94; width: 1%; }
+.kda-root tr.kda-high td { background: #fcf9e8; }
+.kda-root .kda-empty { color: #646970; text-align: center; }
+
+/* Edit screen box */
+#kda_box .kda-note { background: #f0f6fc; border-left: 4px solid #72aee6; padding: 6px 10px; margin: 6px 0 10px; }
+#kda_box .kda-bottom-link { margin: 10px 0 0; text-align: right; }
+
+/* Tools > Keyword Density */
+.kda-page .kda-form label { display: inline-block; min-width: 80px; }
+.kda-page #kda-pick { max-width: 100%; min-width: 320px; }
+.kda-page .kda-advanced { margin: 0 0 12px; }
+.kda-page .kda-advanced summary { cursor: pointer; color: #2271b1; }
+.kda-page .kda-status:empty { display: none; }
+.kda-page .kda-status { padding: 6px 10px; background: #f6f7f7; border-left: 4px solid #8c8f94; }
+.kda-page .kda-status.kda-error { background: #fcf0f1; border-left-color: #d63638; }
+.kda-page .kda-text-box { margin: 0 0 14px; }
+.kda-page .kda-text-box summary { cursor: pointer; color: #2271b1; margin-bottom: 6px; }
+.kda-page .kda-text-box textarea { width: 100%; font-size: 12px; }
+@media (max-width: 782px) {
+    .kda-page #kda-pick { min-width: 0; width: 100%; }
+}
+.kda-root .kda-hint, .kda-root .kda-stop-hint { color: #646970; }
+.kda-root .kda-lang { vertical-align: baseline; }

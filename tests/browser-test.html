@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyword Density Analyzer: browser test</title>
+<link rel="stylesheet" href="../assets/kda.css">
+<style>body { font: 14px system-ui, sans-serif; margin: 20px; } pre { background: #f6f7f7; padding: 8px; } .pass { color: #008a20; } .fail { color: #d63638; }</style>
+</head>
+<body>
+<h1>Keyword Density Analyzer: browser test</h1>
+<p>Open this file in a browser. The checks run automatically; the tables below use the real plugin UI.</p>
+<pre id="log"></pre>
+<h2>English sample</h2>
+<div id="en"></div>
+<h2>Turkish sample</h2>
+<div id="tr"></div>
+
+<script src="../assets/kda-stem-en.js"></script>
+<script src="../assets/kda-stem-tr.js"></script>
+<script src="../assets/kda.js"></script>
+<script>
+(function () {
+    var EN = '<h2>Internal audit checklist</h2><p>An internal audit checks the quality management system. ' +
+        'Auditors audit processes; auditing is planned. The audited areas and the audit findings are reported.</p>' +
+        '<p>Quality management: the company\'s quality policy, the companies\' quality objectives. ISO 9001 audits.</p>';
+    var TR = '<h2>İç denetim kontrol listesi</h2><p>İşyerinde iç denetim yapılır. İşyerlerinde denetimler planlanır ve ' +
+        'işyerinizde kalite yönetim sistemi kontrol edilir.</p><p>Kitabı okudum, kitaplarda ISO\'nun ve ISO 9001\'in ' +
+        'şartları var. Kalite yönetimi için bir kitap.</p>';
+
+    var log = document.getElementById('log');
+    var failed = 0;
+    function check(name, ok, detail) {
+        if (!ok) { failed++; }
+        log.innerHTML += '<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</span> ' + name + (detail ? ' → ' + detail : '') + '\n';
+    }
+
+    var A = window.KDA;
+    check('English detected', A.detectLanguage(A.plainText(EN)) === 'en');
+    check('Turkish detected', A.detectLanguage(A.plainText(TR)) === 'tr');
+
+    var en = A.analyze(EN, { lang: 'auto', stem: true, numbers: true });
+    check('EN: language auto', en.lang === 'en' && en.detected);
+    check('EN: audit forms merged', en.n1.audit >= 7, 'audit = ' + en.n1.audit + ', forms: ' + JSON.stringify(en.forms.n1.audit));
+    check('EN: company\'s + companies merged as "company"', !!en.forms.n1.company && Object.keys(en.forms.n1.company).length >= 2, JSON.stringify(en.forms.n1.company));
+    check('EN: phrase "quality management"', (en.n2['quality management'] || 0) >= 2, String(en.n2['quality management']));
+    check('EN: number 9001 counted', en.n1['9001'] === 1);
+    check('EN: English lower-casing keeps "i"', !('ınternal' in en.n1) && !('ıso' in en.n1));
+
+    var plain = A.analyze(EN, { lang: 'en', stem: false, numbers: false });
+    check('EN: no stemming keeps forms apart', plain.n1.audit && plain.n1.audits && !plain.detected);
+    check('EN: numbers off', !('9001' in plain.n1));
+
+    var tr = A.analyze(TR, { lang: 'auto', stem: true, numbers: true });
+    check('TR: language auto', tr.lang === 'tr' && tr.detected);
+    // "işyeri" itself is not in the sample, so the group label is the shared stem "işyer…"
+    check('TR: işyer… group', tr.n1['işyer…'] === 3, JSON.stringify(tr.forms.n1['işyer…']));
+    check('TR: kitap group', tr.n1.kitap === 3, JSON.stringify(tr.forms.n1.kitap));
+    check('TR: ISO\'nun + ISO 9001\'in → iso', (tr.n1.iso || 0) >= 2, JSON.stringify(tr.forms.n1.iso));
+    check('TR: Turkish lower-casing (İç → iç)', (tr.n1['iç'] || 0) === 2);
+
+    A.buildUi(document.getElementById('en'), { lang: 'auto' }).text(EN);
+    A.buildUi(document.getElementById('tr'), { lang: 'auto' }).text(TR);
+
+    log.innerHTML += '\n' + (failed ? failed + ' check(s) failed' : 'All checks passed');
+    document.title = failed ? 'FAIL' : 'PASS';
+})();
+</script>
+</body>
+</html>

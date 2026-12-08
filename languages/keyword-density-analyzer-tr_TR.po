@@ -1,0 +1,241 @@
+# Turkish translation for Keyword Density Analyzer.
+# Copyright (C) 2026 Oğuz Öztürk
+# This file is distributed under the same license as the plugin (GPL-2.0-or-later).
+msgid ""
+msgstr ""
+"Project-Id-Version: Keyword Density Analyzer 2.0.0\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Last-Translator: Oğuz Öztürk\n"
+"Language-Team: Turkish\n"
+
+msgid "Keyword Density Analyzer"
+msgstr "Anahtar Kelime Yoğunluğu Analizi"
+
+msgid "Live keyword density for English and Turkish content. Counts single words and 2-, 3- and 4-word phrases while you write, and analyzes any published page, including theme-generated pages and pages on other sites. Optional stemming merges word forms (audits, auditing → audit; işyerinde, işyerlerinde → işyeri)."
+msgstr "Türkçe ve İngilizce içerik için canlı anahtar kelime yoğunluğu. Yazarken tek kelime ile 2, 3 ve 4 kelimelik öbekleri sayar; temadan gelen sayfalar ve başka sitelerin sayfaları dahil yayındaki her sayfayı analiz eder. İsteğe bağlı kök birleştirme kelimenin farklı hâllerini tek satırda toplar (işyerinde, işyerlerinde → işyeri; audits, auditing → audit)."
+
+msgid "Keyword Density"
+msgstr "Anahtar Kelime Yoğunluğu"
+
+msgid "The editor is empty. If this page gets its text from the theme (template),"
+msgstr "Editör boş. Bu sayfanın metni temadan (şablondan) geliyorsa"
+
+msgid "analyze the published page →"
+msgstr "yayındaki hâlini analiz edin →"
+
+msgid "you can analyze it under Tools > Keyword Density after publishing."
+msgstr "yayınladıktan sonra Araçlar > Anahtar Kelime Yoğunluğu sayfasından analiz edebilirsiniz."
+
+msgid "Calculating…"
+msgstr "Hesaplanıyor…"
+
+msgid "Analyze the published version of this page →"
+msgstr "Bu sayfanın yayındaki hâlini analiz et →"
+
+msgid "JavaScript must be enabled for this box to work."
+msgstr "Bu kutunun çalışması için tarayıcıda JavaScript açık olmalıdır."
+
+msgid "— Select a page —"
+msgstr "— Sayfa seçin —"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Home page"
+msgstr "Ana sayfa"
+
+msgid "%s (posts page)"
+msgstr "%s (yazılar sayfası)"
+
+msgid "(untitled #%d)"
+msgstr "(başlıksız #%d)"
+
+msgid "Counts a published page the way visitors see it, including pages whose text comes from the theme, such as the home page."
+msgstr "Yayındaki bir sayfayı ziyaretçinin gördüğü hâliyle sayar; ana sayfa gibi metni temadan (şablondan) gelen sayfalar da dahildir."
+
+msgid "You can also enter a page address from another site (for example a competitor)."
+msgstr "Başka bir sitenin sayfa adresini de yazabilirsiniz (ör. rakip sayfa)."
+
+msgid "Common areas such as the menu, top bar, breadcrumbs, table of contents, date/author line, sidebar and footer are not counted. To count while writing, use the box on the edit screen."
+msgstr "Menü, üst bant, breadcrumb, içindekiler kutusu, tarih/yazar satırı, sidebar ve footer gibi ortak alanlar sayılmaz. Makale yazarken canlı sayım için düzenleme ekranındaki kutuyu kullanın."
+
+msgid "Page:"
+msgstr "Sayfa:"
+
+msgid "or address:"
+msgstr "veya adres:"
+
+msgid "https://… (this site or another site)"
+msgstr "https://… (bu site veya başka bir site)"
+
+msgid "Analyze"
+msgstr "Analiz et"
+
+msgid "Advanced: set the area to count manually"
+msgstr "Gelişmiş: sayılacak alanı elle belirt"
+
+msgid "e.g. .entry-content or main"
+msgstr "ör. .entry-content veya main"
+
+msgid "Found automatically when empty. If menu or footer text gets mixed in on some themes, enter the CSS selector of the main content container."
+msgstr "Boş bırakılırsa otomatik bulunur. Bazı temalarda menü veya footer metni karışırsa sayfanın ana içerik kapsayıcısının CSS seçicisini yazın."
+
+msgid "Show the counted text"
+msgstr "Sayılan metni göster"
+
+msgid "You are not allowed to do this."
+msgstr "Bu işlem için yetkiniz yok."
+
+msgid "Enter a valid http/https address."
+msgstr "Geçerli bir http/https adresi yazın."
+
+msgid "Requests to this address are not allowed (local/internal address, blocked port or invalid address)."
+msgstr "Bu adrese istek gönderilemez (yerel/iç ağ adresi, izin verilmeyen port veya geçersiz adres)."
+
+msgid "The page could not be fetched: %s"
+msgstr "Sayfa alınamadı: %s"
+
+msgid "The page could not be opened (HTTP %d)."
+msgstr "Sayfa açılamadı (HTTP %d)."
+
+msgid "The site may be blocking requests from servers."
+msgstr "Site, sunuculardan gelen istekleri engelliyor olabilir."
+
+msgid "This address is not an HTML page (%s)."
+msgstr "Bu adres bir HTML sayfası değil (%s)."
+
+msgid "Keyword density"
+msgstr "Yoğunluk"
+
+msgid "Search…"
+msgstr "Ara…"
+
+msgid "Keyword"
+msgstr "Kelime"
+
+msgid "Count"
+msgstr "Adet"
+
+msgid "Analysis language"
+msgstr "Analiz dili"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Auto-detect"
+msgstr "Otomatik algıla"
+
+msgid "English"
+msgstr "İngilizce"
+
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgid "%s (auto-detected)"
+msgstr "%s (otomatik algılandı)"
+
+msgid "Live count (updates when you stop typing)"
+msgstr "Canlı sayım (yazmayı bırakınca sayar)"
+
+msgid "Count now"
+msgstr "Şimdi say"
+
+msgid "Last count: %s"
+msgstr "Son sayım: %s"
+
+msgid "Count numbers too (9001, 27001…)"
+msgstr "Sayıları da say (9001, 27001…)"
+
+msgid "Merge word forms"
+msgstr "Kökleri birleştir"
+
+msgid "(audits, auditing, audited → audit)"
+msgstr "(audits, auditing, audited → audit)"
+
+msgid "(işyerinde, işyerlerinde → işyeri)"
+msgstr "(işyerinde, işyerlerinde, işyerinizde → işyeri)"
+
+msgid "Hide stop words in the lists"
+msgstr "Bağlaç/edatları listelerde gizle"
+
+msgid "(the, and, of, to…)"
+msgstr "(the, and, of, to…)"
+
+msgid "(ve, bir, için, ile…)"
+msgstr "(ve, bir, için, ile…; öbeklerde bağlaçla başlayan/biten öbekler)"
+
+msgid "Single words"
+msgstr "Tek kelime"
+
+msgid "Two-word phrases"
+msgstr "İki kelimelik öbekler"
+
+msgid "Three-word phrases"
+msgstr "Üç kelimelik öbekler"
+
+msgid "Four-word phrases"
+msgstr "Dört kelimelik öbekler"
+
+msgid "No matching entries."
+msgstr "Eşleşen kayıt yok."
+
+msgid "No text yet."
+msgstr "Henüz metin yok."
+
+msgid "Show all (%s rows)"
+msgstr "Tümünü göster (%s satır)"
+
+msgid "Total words"
+msgstr "Toplam kelime"
+
+msgid "Distinct words"
+msgstr "Farklı kelime"
+
+msgid "Distinct word groups"
+msgstr "Farklı kök"
+
+msgid "Percentage = count ÷ total words."
+msgstr "Yüzde = adet ÷ toplam kelime."
+
+msgid "3% and above is highlighted."
+msgstr "%3 ve üzeri vurgulanır."
+
+msgid "Select a page or enter an address."
+msgstr "Bir sayfa seçin veya adres yazın."
+
+msgid "Fetching the page…"
+msgstr "Sayfa alınıyor…"
+
+msgid "Fetching the page through the server (other site)…"
+msgstr "Sayfa sunucu üzerinden alınıyor (başka site)…"
+
+msgid "Page"
+msgstr "Sayfa"
+
+msgid "Counted area"
+msgstr "Sayılan alan"
+
+msgid "whole page (common areas removed)"
+msgstr "sayfanın tamamı (ortak alanlar ayıklandı)"
+
+msgid "Analysis failed: %s"
+msgstr "Analiz yapılamadı: %s"
+
+msgid "Invalid content area selector: %s"
+msgstr "Geçersiz içerik alanı seçicisi: %s"
+
+msgid "No \"%s\" area was found on the page."
+msgstr "Sayfada \"%s\" alanı bulunamadı."
+
+msgid "Unexpected response from the server (HTTP %s)."
+msgstr "Sunucudan beklenmeyen yanıt (HTTP %s)."
+
+msgid "The page could not be fetched."
+msgstr "Sayfa alınamadı."
+
+msgid "The page could not be opened (HTTP %s)."
+msgstr "Sayfa açılamadı (HTTP %s)."
